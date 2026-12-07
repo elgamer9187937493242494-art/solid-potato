@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" th:href="@{/css/global.css}">
+    <link rel="stylesheet" th:href="@{/css/inicio.css}">
+    <title>NovaMarket - Inicio</title>
+</head>
+<body>
+    <!-- HEADER -->
+    <header>
+        <div>
+            <a th:href="@{/}"><img th:src="@{/assets/nova-market-logo-sm.png}" 
+                alt="Logo" class="logo"></a>
+            <form th:action="@{/catalog/search}" method="get" class="search-box">
+                <label for="search"> <img th:src="@{/assets/search_icon.svg}"
+                    class="icon"> </label>
+                <input type="text" name="string" placeholder="Buscar productos..." 
+                    th:value="${searchTerm ?: ''}" id="search">
+            </form>
+        </div>
+        <div>
+            <nav class="nav">
+                <a class="nav-link" th:href="@{/catalog}">Catálogo</a>
+                <a class="nav-link" sec:authorize="isAuthenticated()" 
+                    th:href="@{/profile/buy&sell}">Compra y venta</a>
+                <a class="nav-link" sec:authorize="isAuthenticated()" 
+                    th:href="@{/profile/post}">Publicar</a>
+            </nav>
+            <nav class="nav">
+                <a class="nav-link" sec:authorize="!isAuthenticated()" 
+                    th:href="@{/login}">Iniciar sesión</a>
+                <a class="nav-link" sec:authorize="!isAuthenticated()"  
+                    th:href="@{/register}">Registrarse</a>
+                <a class="nav-link" sec:authorize="hasRole('ADMIN')"
+                    th:href="@{/admin}">Administración</a>
+                <form sec:authorize="isAuthenticated()" th:action="@{/logout}" method="post">
+                    <button type="submit" class="nav-link">
+                        Cerrar sesión</button>
+                </form>
+                <a class="nav-link" sec:authorize="isAuthenticated()" 
+                    th:href="@{/profile/me}">Mi perfil</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- PÁGINA DE INICIO -->
+    <main class="left-to-right">
+        <!-- SECCIÓN DE BIENVENIDA -->
+        <section class="section bg-darkblue">
+            <h1>Compra y vende con confianza</h1>
+            <p class="legend c-gray">Únete a la comunidad de comercio más transparente y segura del país. 
+                Cientos de productos te esperan con envío asegurado.</p>
+            <div class="options">
+                <a th:href="@{/catalog}" class="button bg-darkerblue">
+                    Explorar productos</a>
+                <a th:href="@{/profile/post}" th:if="${session.userId != null}" 
+                    class="button">Publicar producto</a>
+            </div>
+        </section>
+
+        <!-- SECCIÓN DE CATEGORÍAS -->
+        <section class="section">
+            <h3>Categorías populares</h3>
+            <div class="options jc-around">
+                <a th:each="c: ${categories}" th:href="@{/catalog/{id}(id=${c.idCategory})}" 
+                    class="container category">
+                    <img th:src="@{${c.svg}}" 
+                        th:alt="${c.name}">
+                    <p th:text="${c.name}"></p>
+                </a>
+            </div>
+        </section>
+
+        <!-- SECCIÓN DE PRODUCTOS -->
+         <section class="section bgc-azure gradient">
+            <h3>Productos destacados</h3>
+            <h3 th:if="${msg != null}" th:text="${msg}"></h3>
+            <div class="catalog">
+                <!-- PRODUCTOS -->
+                <div class="card" th:each="product : ${products}">
+                    <img th:src="@{/media/{image}(image=${product.image})}"
+                        th:alt="${product.name}">
+                    <div class="card-info">
+                        <h4 th:text="${product.name}"></h4>
+                        <div>
+                            <p th:text="${'$' + product.price}"></p>
+                            <form th:action="@{/buy}" method="post">
+                            <input type="hidden" name="idProduct" 
+                                th:value="${product.idProduct}">
+                            <button type="submit" class="button bg-darkblue">
+                                Agregar al carrito</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+         </section>
+
+         <!-- ENVIOS GRATIS -->
+        <section class="section bg-darkblue">
+            <h1>Envío gratis en tu primera compra</h1>
+            <p class="legend c-gray">Únete a la comunidad de comercio más transparente y segura del país. 
+                Cientos de productos te esperan con envío asegurado.</p>
+            <div class="options"> <button class="button">Obtener beneficio</button> </div>
+        </section>
+    </main>
+</form>
+</body>
+</html>

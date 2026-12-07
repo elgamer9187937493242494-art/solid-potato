@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" th:href="@{/css/global.css}">
+    <link rel="stylesheet" th:href="@{/css/info.css}">
+    <link rel="stylesheet" th:href="@{/css/post.css}">
+    <link rel="stylesheet" href="../../static/css/global.css">
+    <link rel="stylesheet" href="../../static/css/info.css">
+    <link rel="stylesheet" href="../../static/css/post.css">
+    <title>Crear publicación - NovaMarket</title>
+</head>
+<body>
+    <!-- HEADER -->
+    <header>
+        <div>
+            <a th:href="@{/}"><img th:src="@{/assets/nova-market-logo-sm.png}" 
+                alt="Logo" class="logo"></a>
+            <form th:action="@{/catalog/search}" method="get" class="search-box">
+                <label for="search"> <img th:src="@{/assets/search_icon.svg}"
+                    class="icon"> </label>
+                <input type="text" name="string" placeholder="Buscar productos..." 
+                    th:value="${searchTerm ?: ''}" id="search">
+            </form>
+        </div>
+        <div>
+            <nav class="nav">
+                <a class="nav-link" th:href="@{/catalog}">Catálogo</a>
+                <a class="nav-link" sec:authorize="isAuthenticated()" 
+                    th:href="@{/profile/buy&sell}">Compra y venta</a>
+                <a class="nav-link" sec:authorize="isAuthenticated()" 
+                    th:href="@{/profile/post}">Publicar</a>
+            </nav>
+            <nav class="nav">
+                <a class="nav-link" sec:authorize="!isAuthenticated()" 
+                    th:href="@{/login}">Iniciar sesión</a>
+                <a class="nav-link" sec:authorize="!isAuthenticated()"  
+                    th:href="@{/register}">Registrarse</a>
+                <a class="nav-link" sec:authorize="hasRole('ADMIN')"
+                    th:href="@{/admin}">Administración</a>
+                <form sec:authorize="isAuthenticated()" th:action="@{/logout}" method="post">
+                    <button type="submit" class="nav-link">
+                        Cerrar sesión</button>
+                </form>
+                <a class="nav-link" sec:authorize="isAuthenticated()" 
+                    th:href="@{/profile/me}">Mi perfil</a>
+            </nav>
+        </div>
+    </header>
+
+    <!--PUBLICAR PRODUCTO-->
+    <section class="section post">
+        <h1>Publica un producto</h1>
+        <h3 th:if="${msg != null}" th:text="${msg}"></h3>
+        <form class="list" th:action="@{/profile/post}" th:object="${product}" method="post">
+            <!--DATOS VARIOS-->
+            <div class="list-item">
+                <!--INFORMACIÓN DEL VENDEDOR-->
+                <img src="" alt="pfp" class="pfp">
+                <div> <h5 th:text="${sellerUsername}"></h5>
+                <h6 th:text="${sellerEmail}"></h6> </div>
+
+                <div>
+                    <!--CATEGORÍAS-->
+                    <select name="idCategory" class="categories" required>
+                        <option value="" disabled selected>Categoría</option>
+                        <option th:each="category : ${categories}"
+                            th:value="${category.idCategory}"
+                            th:text="${category.name}"
+                            th:selected="${product.category != null 
+                                and category.idCategory == product.category.idCategory}">
+                        </option>
+                    </select>
+
+                    <!--STOCK-->
+                    <div class="input-number">
+                        <button type="button" class="minus">-</button>
+                        <input type="number" th:field="*{stock}" 
+                            min="1" step="1" required>
+                        <button type="button" class="plus">+</button>
+                    </div>
+                </div>
+
+            </div>
+
+            <!--NOMBRE Y DESCRIPCIÓN-->
+            <div class="list-item">
+                <input type="text" th:field="*{name}" class="input-text"
+                    placeholder="Nombre del producto" maxlength="75" required>
+            </div> 
+
+            <div class="list-item">
+                <textarea th:field="*{description}" class="input-text"
+                    placeholder="Describa su producto"></textarea>
+            </div> 
+
+            <!--PRECIO Y PUBLICACIÓN-->
+            <div class="list-item">
+                <div class="ji-center">
+                    <h6>Precio y a publicar!</h6>
+                    <div class="input-price">
+                        <span>S/</span>
+                        <input type="number" th:field="*{price}" min="0.1"
+                            step="0.01" placeholder="0.1" required>
+                    </div>
+                </div>
+            
+                <input type="hidden" th:field="*{idProduct}">
+                <button type="submit" class="li-btn">
+                    Publicar</button>
+            </div>
+
+            <!--ERROR-->
+            <div th:if="${error}" class=" list-item error jc-fstart" 
+                th:text="${error}"></div>
+        </form>
+    </section>
+    <script th:src="@{/js/input-number.js}"></script>
+    <script th:src="@{/js/input-text.js}"></script>
+</body>
+</html>

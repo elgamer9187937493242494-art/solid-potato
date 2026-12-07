@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
+    <link rel="stylesheet" th:href="@{/css/login.css}">
+    <title>NovaMarket - Registro</title>
+</head>
+<body>
+    <main>
+        <div class="left">
+            <img th:src="@{/assets/nova-market-logo.png}" alt="Nova Market">
+        </div>
+
+        <div class="right">
+            <form th:action="@{/register}" th:object="${user}" method="post">
+                <div class="letter">
+                    <h2 class="fw-bold mb-2">
+                        ¡Únete a Nova Market!</h2>
+                    <p class="text-secondary mb-3">
+                        Crea tu cuenta y comienza a disfrutar
+                        de nuestra comunidad de compras.</p>
+                </div>
+
+                <div class="form-content">
+                    <div class="fields">
+                        <div class="field">
+                            <label class="form-label" for="email">Correo electrónico</label>
+                            <input th:field="*{email}" type="email"
+                                class="form-control" id="email" required>
+                            <div th:if="${#fields.hasErrors('email')}"
+                                class="mt-2 alert alert-danger bg-danger" 
+                                th:errors="*{email}">
+                            </div>
+                        </div>
+
+                        <div class="field">
+                            <label class="form-label" for="username">Usuario</label>
+                            <input th:field="*{username}" type="text"
+                                class="form-control" id="username" required>
+                            <div th:if="${#fields.hasErrors('username')}"
+                                class="mt-2 alert alert-danger bg-danger" 
+                                th:errors="*{username}">
+                            </div>
+                        </div>
+
+                        <div class="field">
+                            <label class="form-label" for="password">Contraseña</label>
+                            <input th:field="*{password}" type="password"
+                                class="form-control" id="password" required>
+                        </div>
+
+                        <div class="field">
+                            <label class="form-label" for="address">Dirección</label>
+                            <input th:field="*{address}" type="text"
+                                class="form-control" id="address">
+                        </div>
+
+                        <p class="text-center text-muted mt-3 mb-0">
+                            ¿Ya tienes una cuenta?
+                            <a th:href="@{/login}" class="link-primary 
+                                text-decoration-none fw-semibold">
+                                Inicia sesión aquí</a>
+                        </p>
+                    </div>
+
+                    <button class="btn-solid theme-primary" 
+                        type="submit">Registrarse</button>
+                </div>
+            </form>
+        </div>
+    </main>
+</body>
+</html>

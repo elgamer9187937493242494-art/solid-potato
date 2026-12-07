@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/panel.css}">
+    <title>Panel de administrador | Nova Market</title>
+</head>
+<body>
+    <!--ENCABEZADO MAYOR-->
+    <header>
+        <a th:href="@{/}"><img th:src="@{/assets/nova-market-logo-sm.png}" 
+                alt="Logo" class="logo"></a>
+
+        <nav class="nav flex-column">
+            <a class="nav-link" th:href="@{/admin}">General</a>
+            <a class="nav-link" th:href="@{/admin/users}">Usuarios</a>
+            <a class="nav-link" th:href="@{/admin/products}">Productos</a>
+        </nav>
+    </header>
+
+    <main class="container-fluid p-4">
+        <!-- ENCABEZADO -->
+        <section class="mb-4">
+            <h2 class="fw-bold mb-1">Panel de administración</h2>
+            <p class="text-secondary mb-0">
+                Bienvenido al centro de administración de Nova Market.
+            </p>
+        </section>
+
+        <!-- ESTADÍSTICAS -->
+        <section class="row g-3 mb-5">
+            <!-- USUARIOS -->
+            <div class="col-12 col-sm-6 col-xl-3">
+                <div class="card border-0 shadow-sm h-100">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between">
+                            <span class="text-secondary">Usuarios</span>
+                            <i class="bi bi-people fs-4 text-primary"></i>
+                        </div>
+                        <h3 class="fw-bold mt-3"
+                            th:text="${totalUsers}">0</h3>
+                        <small class="text-secondary">
+                            Usuarios registrados
+                        </small>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PRODUCTOS -->
+            <div class="col-12 col-sm-6 col-xl-3">
+                <div class="card border-0 shadow-sm h-100">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between">
+                            <span class="text-secondary">Productos</span>
+                            <i class="bi bi-box-seam fs-4 text-success"></i>
+                        </div>
+
+                        <h3 class="fw-bold mt-3"
+                            th:text="${totalProducts}">0</h3>
+
+                        <small class="text-secondary">
+                            Publicaciones registradas
+                        </small>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PRODUCTOS ACTIVOS -->
+            <div class="col-12 col-sm-6 col-xl-3">
+                <div class="card border-0 shadow-sm h-100">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between">
+                            <span class="text-secondary">Activos</span>
+                            <i class="bi bi-check-circle fs-4 text-success"></i>
+                        </div>
+
+                        <h3 class="fw-bold mt-3"
+                            th:text="${activeProducts}">0</h3>
+
+                        <small class="text-secondary">
+                            Productos disponibles
+                        </small>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PRODUCTOS INACTIVOS -->
+            <div class="col-12 col-sm-6 col-xl-3">
+                <div class="card border-0 shadow-sm h-100">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between">
+                            <span class="text-secondary">Inactivos</span>
+                            <i class="bi bi-eye-slash fs-4 text-secondary"></i>
+                        </div>
+                        <h3 class="fw-bold mt-3"
+                            th:text="${inactiveProducts}">0</h3>
+                        <small class="text-secondary">
+                            Productos desactivados
+                        </small>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ACCESOS RÁPIDOS -->
+        <section class="mb-5">
+            <h5 class="fw-bold mb-3">Administración</h5>
+
+            <div class="row g-3">
+                <div class="col-12 col-md-6 col-xl-4">
+                    <a th:href="@{/admin/users}" class="card text-decoration-none 
+                        text-dark border-0 shadow-sm h-100">
+                    
+                        <div class="card-body d-flex align-items-center gap-3">
+                            <i class="bi bi-people fs-2 text-primary"></i>
+                            <div>
+                                <h6 class="fw-bold mb-1">Usuarios</h6>
+                                <small class="text-secondary">
+                                    Consultar usuarios registrados
+                                </small>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+            
+                <div class="col-12 col-md-6 col-xl-4">
+                    <a th:href="@{/admin/products}" class="card text-decoration-none 
+                        text-dark border-0 shadow-sm h-100">
+                    
+                        <div class="card-body d-flex align-items-center gap-3">
+                            <i class="bi bi-box-seam fs-2 text-success"></i>
+                            <div>
+                                <h6 class="fw-bold mb-1">Productos</h6>
+                                <small class="text-secondary">
+                                    Gestionar publicaciones
+                                </small>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- INFORMACIÓN -->
+        <section>
+            <h5 class="fw-bold mb-3">Estado del sistema</h5>
+
+            <div class="card border-0 shadow-sm">
+                <div class="card-body d-flex align-items-center gap-3">
+                    <i class="bi bi-shield-check fs-2 text-success"></i>
+                    <div>
+                        <h6 class="fw-bold mb-1">Panel administrativo activo</h6>
+                        <p class="text-secondary mb-0 small">
+                            Desde aquí puedes supervisar y gestionar
+                            los usuarios y publicaciones de Nova Market.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+</body>
+</html>

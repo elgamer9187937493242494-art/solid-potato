@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" th:href="@{/css/global.css}">
+    <link rel="stylesheet" th:href="@{/css/info.css}">
+    <title>Mi perfil - NovaMarket</title>
+</head>
+<body>
+    <!-- HEADER -->
+    <header>
+        <div>
+            <a th:href="@{/}"><img th:src="@{/assets/nova-market-logo-sm.png}" 
+                alt="Logo" class="logo"></a>
+            <form th:action="@{/catalog/search}" method="get" class="search-box">
+                <label for="search"> <img th:src="@{/assets/search_icon.svg}"
+                    class="icon"> </label>
+                <input type="text" name="string" placeholder="Buscar productos..." 
+                    th:value="${searchTerm ?: ''}" id="search">
+            </form>
+        </div>
+        <div>
+            <nav class="nav">
+                <a class="nav-link" th:href="@{/catalog}">Catálogo</a>
+                <a class="nav-link" sec:authorize="isAuthenticated()" 
+                    th:href="@{/profile/buy&sell}">Compra y venta</a>
+                <a class="nav-link" sec:authorize="isAuthenticated()" 
+                    th:href="@{/profile/post}">Publicar</a>
+            </nav>
+            <nav class="nav">
+                <a class="nav-link" sec:authorize="!isAuthenticated()" 
+                    th:href="@{/login}">Iniciar sesión</a>
+                <a class="nav-link" sec:authorize="!isAuthenticated()"  
+                    th:href="@{/register}">Registrarse</a>
+                <a class="nav-link" sec:authorize="hasRole('ADMIN')"
+                    th:href="@{/admin}">Administración</a>
+                <form sec:authorize="isAuthenticated()" th:action="@{/logout}" method="post">
+                    <button type="submit" class="nav-link">
+                        Cerrar sesión</button>
+                </form>
+                <a class="nav-link" sec:authorize="isAuthenticated()" 
+                    th:href="@{/profile/me}">Mi perfil</a>
+            </nav>
+        </div>
+    </header>
+    
+    <!--PÁGINA DE PERFIL-->
+    <main>
+        <!--MI PERFIL-->
+        <section class="section">
+            <div class="list"> <div class="list-item">
+                <img src="" alt="Foto" class="pfp">
+                <div> <h5 th:text="${username}"></h5>
+                <h6 th:text="${email}"></h6></div>
+                <button class="li-btn" id="openModal">
+                    Editar perfil</button>
+            </div></div>
+        </section>
+
+        <!--INFORMACIÓN PERSONAL-->
+        <section class="section">
+            <div class="list">
+                <div class="list-item">
+                    <h5>Nombre</h5>
+                    <p class="c-gray" th:text="${username}">
+                        María</p>
+                </div>
+                <div class="list-item">
+                    <h5>Dirección</h5>
+                    <p class="c-gray" th:text="${address}"></p>
+                </div>
+            </div>
+        </section>
+
+        <!--CONFIGURACIÓN-->
+        <section class="section hide">
+            <div class="list">
+                <div class="list-item">
+                    <div> 
+                        <h5>Notificaciones</h5>
+                        <p class="c-gray">
+                            Recibir correos importantes</p>
+                    </div>
+                    <p>DUMMY</p>
+                </div>
+                <div class="list-item">
+                    <div> 
+                        <h5>Idioma</h5>
+                        <p class="c-gray">
+                            Español (ES)</p>
+                    </div>
+                    <p>DUMMY</p>
+                </div>
+                <div class="list-item">
+                    <div> 
+                        <h5>Privacidad</h5>
+                        <p class="c-gray">
+                            Controlar quien puede ver tu información</p>
+                    </div>
+                    <p>DUMMY</p>
+                </div>
+            </div>
+        </section>
+
+        <!--VENTANA MODAL-->
+        <section class="modal" id="profileModal">
+            <div class="modal-content">
+                <form th:action="@{/profile/update}" method="post">
+                    <div class="list">
+                        <div class="list-item">
+                            <h3>Editar mi perfil</h3>
+                            <button type="submit" class="li-btn">
+                                Guardar</button>
+                        </div>
+                        <div class="list-item">
+                            <h5>Nombre</h5>
+                            <input type="text" class="li-input" th:value="${username}"
+                                name="username" placeholder="Nombre nuevo">
+                        </div>
+                        <div class="list-item">
+                            <h5>Dirección</h5>
+                            <input type="text" class="li-input" th:value="${address}"
+                                name="address" placeholder="Dirección nueva">
+                        </div>
+                        <div class="list-item">
+                            <h5>Rol</h5>
+                            <input type="text" class="li-input" th:value="${role}"
+                                name="role" readonly>
+                        </div>
+                        <button type="button" class="modal-close" id="closeModal">
+                            &times;
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </section>
+    </main>
+    <script th:src="@{/js/modal.js}"></script>
+</body>
+</html>

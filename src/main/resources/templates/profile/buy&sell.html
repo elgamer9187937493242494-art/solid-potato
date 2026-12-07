@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" th:href="@{/css/global.css}">
+    <link rel="stylesheet" th:href="@{/css/info.css}">
+    <title>Compra y venta - NovaMarket</title>
+</head>
+<body>
+    <!-- HEADER -->
+    <header>
+        <div>
+            <a th:href="@{/}"><img th:src="@{/assets/nova-market-logo-sm.png}" 
+                alt="Logo" class="logo"></a>
+            <form th:action="@{/catalog/search}" method="get" class="search-box">
+                <label for="search"> <img th:src="@{/assets/search_icon.svg}"
+                    class="icon"> </label>
+                <input type="text" name="string" placeholder="Buscar productos..." 
+                    th:value="${searchTerm ?: ''}" id="search">
+            </form>
+        </div>
+        <div>
+            <nav class="nav">
+                <a class="nav-link" th:href="@{/catalog}">Catálogo</a>
+                <a class="nav-link" sec:authorize="isAuthenticated()" 
+                    th:href="@{/profile/buy&sell}">Compra y venta</a>
+                <a class="nav-link" sec:authorize="isAuthenticated()" 
+                    th:href="@{/profile/post}">Publicar</a>
+            </nav>
+            <nav class="nav">
+                <a class="nav-link" sec:authorize="!isAuthenticated()" 
+                    th:href="@{/login}">Iniciar sesión</a>
+                <a class="nav-link" sec:authorize="!isAuthenticated()"  
+                    th:href="@{/register}">Registrarse</a>
+                <a class="nav-link" sec:authorize="hasRole('ADMIN')"
+                    th:href="@{/admin}">Administración</a>
+                <form sec:authorize="isAuthenticated()" th:action="@{/logout}" method="post">
+                    <button type="submit" class="nav-link">
+                        Cerrar sesión</button>
+                </form>
+                <a class="nav-link" sec:authorize="isAuthenticated()" 
+                    th:href="@{/profile/me}">Mi perfil</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- VENTAS -->
+    <main>
+        <!-- OPCIONES -->
+        <section class="section">
+            <h3>Opciones</h3>
+            <div class="options jc-fstart">
+                <div class="container option active" 
+                    data-section="kart">Carrito de compras</div>
+                <div class="container option"
+                    data-section="history">Historial de compras</div>
+                <div class="container option"
+                    data-section="sales">Mis ventas</div>
+            </div>
+        </section>
+
+        <!-- CARRITO DE COMPRAS -->
+        <section id="kart" class="section tab">
+            <h3>Carrito de compras</h3>
+            <h3 th:if="${msg != null}" th:text="${msg}"></h3>
+            <!-- PRODUCTOS -->
+            <div class="list">
+                <div class="list-item" th:each="k : ${kart}">
+                    <img th:src="@{/media/{image}(image=${k.product.image})}"
+                        th:alt="${k.product.name}">
+                    <div>
+                        <h6 th:text="${k.product.name}"></h6>
+                        <p th:text="${#strings.abbreviate(k.product.description, 60)}"></p>
+                    </div>
+
+                    <div class="ji-center">
+                        <form th:action="@{/pay}" method="post">
+                            <input type="hidden" name="idProduct"
+                                th:value="${k.product.idProduct}">
+                            <button type="submit" class="li-btn small">
+                                Pagar</button>
+                        </form>
+
+                        <form th:action="@{/set-count}" method="post" 
+                            class="input-number">
+                            <button type="button" class="minus">-</button>
+                            <input type="number" name="count"
+                                th:value="${k.pDetails.count}" min="1">
+                            <input type="hidden" name="idProduct"
+                                th:value="${k.product.idProduct}">
+                            <button type="button" class="plus">+</button>
+                        </form>
+                        <h6 th:text="${'$' + k.subtotal}"></h6>
+                    </div>
+                </div>
+
+                <div th:if="${not #lists.isEmpty(kart)}" class="list-item">
+                    <h5>Total</h5>
+                    <form class="ji-center" th:action="@{/pay-all}" method="post">
+                        <button type="submit" class="li-btn small">
+                            Pagar todo</button>
+                        <h6 th:text="${'$' + total}"></h6>
+                    </form>
+                </div>
+                
+                <h5 th:if="${#lists.isEmpty(kart)}">
+                    Tu carrito está vacío.</h5>
+        </section>
+
+        <!--HISTORIAL DE COMPRAS-->
+        <section id="history" class="section tab hide">
+            <h3>Historial de compras</h3>
+            <div class="list">
+                <div class="list-item" th:each="h : ${history}">
+                    <img th:src="@{/media/{image}(image=${h.product.image})}"
+                        th:alt="${h.product.name}">
+                    <div>
+                        <h6 th:text="${h.product.name}"></h6>
+                        <p th:text="${#strings.abbreviate(h.product.description, 60)}"></p>
+                    </div>
+    
+                    <div class="ji-center">
+                        <div class="input-number">
+                            <input type="number"  th:value="${h.pDetails.count}" 
+                                min="1" readonly>
+                        </div>
+                        <h6 th:text="${'$' + h.pDetails.price}"></h6>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- LISTA DE VENTAS -->
+        <section id="sales" class="section tab hide">
+            <h3>Mis ventas</h3>
+            <div class="list">
+                <div class="list-item" th:each="s: ${sells}">
+                    <img th:src="@{/media/{image}(image=${s.image})}"
+                        th:alt="${s.name}">
+                    <div>
+                        <h6 th:text="${s.name}"></h6>
+                        <p th:text="${#strings.abbreviate(s.description, 60)}"></p>
+                    </div>                    
+                    <div class="ji-center">
+                        <a th:href="@{/profile/post/{id}(id=${s.idProduct})}"
+                            class="li-btn small">Editar</a>
+                        <form th:action="@{/profile/delete}" method="post">
+                            <input type="hidden" name="idProduct" 
+                                th:value="${s.idProduct}">
+                            <button type="submit" class="li-btn small">
+                                Eliminar</button>
+                        </form>
+                        <h6 th:text="${'$' + s.price}"></h6>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+    <script th:src="@{/js/buy-sell.js}"></script>
+    <script th:src="@{/js/input-number.js}"></script>
+</body>
+</html>

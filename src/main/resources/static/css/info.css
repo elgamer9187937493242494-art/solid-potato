@@ -1,0 +1,143 @@
+/*IMPORTACIONES*/
+/*INCLUDE*/
+/*EXTENDS*/
+body {
+  background-color: whitesmoke;
+}
+
+.list-item {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+}
+
+/*COMPONENTES DE INFORMACIÓN*/
+@layer components {
+  /*PFP*/
+  .pfp {
+    border-radius: 28px;
+    background-color: gainsboro;
+  }
+  /*LIST*/
+  .list {
+    align-items: center;
+    border: 1px solid gainsboro;
+    border-radius: 10px;
+    margin-top: 16px;
+    padding: 0 20px;
+  }
+  .list > :not(:last-child) {
+    border-bottom: 1px solid gainsboro;
+  }
+  /*LIST-ITEM*/
+  .list-item {
+    width: 100%;
+    padding: 10px 0;
+    gap: 20px;
+  }
+  .list-item h5 {
+    font-size: 18px;
+  }
+  .list-item h6 {
+    font-size: 16px;
+  }
+  .list-item h6, .list-item h5, .list-item p {
+    margin: 0;
+  }
+  .list-item img {
+    display: block;
+    width: 56px;
+    height: 56px;
+    background-color: gainsboro;
+    border-radius: 4px;
+  }
+  .list-item > :last-child {
+    margin-left: auto;
+  }
+  /*LI-BTN*/
+  .li-btn {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    text-decoration: none;
+    background-color: #111827;
+    border: 0;
+    border-radius: 6px;
+    width: 128px;
+    height: 36px;
+    align-content: center;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: 400;
+    color: white;
+    transition: all 0.5s ease;
+  }
+  .li-btn:hover {
+    background-color: #0A0E17;
+    font-weight: 600;
+    width: 132px;
+  }
+  .li-input {
+    background-color: whitesmoke;
+    width: 128px;
+    height: 36px;
+    padding: 0 10px;
+    border: 1px solid gainsboro;
+    border-radius: 6px;
+    box-sizing: border-box;
+    font-size: 16px;
+    font-weight: 400;
+    color: #111827;
+    outline: none;
+  }
+  /*MODAL*/
+  .modal {
+    background-color: rgba(0, 0, 0, 0.55);
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    justify-content: center;
+    align-items: center;
+  }
+  .modal .list {
+    margin: 0;
+  }
+  .modal .list-item {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .modal.active {
+    display: flex;
+  }
+  .modal-content {
+    width: 100%;
+    max-width: 480px;
+    padding: 24px;
+    border-radius: 12px;
+    background-color: whitesmoke;
+  }
+  .modal-close {
+    margin-right: auto;
+    border: none;
+    font-size: 28px;
+    background: transparent;
+    cursor: pointer;
+  }
+}
+@layer styles {
+  .small {
+    width: 96px;
+    height: 24px;
+    font-size: 14px;
+    margin: 8px 0;
+  }
+  .error {
+    color: red;
+  }
+}
